@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriCar Nigeria - Vehicle Verification Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-car"></i>
+                <span>VeriCar Nigeria</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="nav-cta-btn" onclick="startVerification()">
+                    <i class="fas fa-rocket"></i>
+                    Get Started
+                </button>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Professional Vehicle Verification Services in Nigeria</h1>
+                <p>Choose from our range of specialized verification services. Get accurate reports for VIN checks,
+                    plate verification, and police clearance - tailored to your specific needs.</p>
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure & Trusted</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <span>Fast Results</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Mobile Friendly</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <button class="cta-button primary" onclick="startVerification()">
+                        <i class="fas fa-play"></i>
+                        Choose Your Service
+                    </button>
+                    <button class="cta-button secondary" onclick="scrollToServices()">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-car-side"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About VeriCar Nigeria</h2>
+                    <p class="about-intro">
+                        Nigeria's most trusted vehicle verification service, providing specialized
+                        verification reports tailored to your specific needs and budget.
+                    </p>
+
+                    <div class="about-details">
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="about-content-item">
+                                <h3>Licensed & Certified</h3>
+                                <p>Officially registered with CAC and authorized to conduct vehicle verification
+                                    services across Nigeria.</p>
+                            </div>
+                        </div>
+
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="about-content-item">
+                                <h3>Expert Team</h3>
+                                <p>Our automotive experts have over 10 years of combined experience in the Nigerian
+                                    automotive industry.</p>
+                            </div>
+                        </div>
+
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="about-content-item">
+                                <h3>Government Partnerships</h3>
+                                <p>Strong relationships with FRSC, Nigeria Customs, and law enforcement agencies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-number">2,500+</div>
+                            <div class="stat-label">Vehicles Verified</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Customer Satisfaction</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24hrs</div>
+                            <div class="stat-label">Average Turnaround</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">36</div>
+                            <div class="stat-label">States Covered</div>
+                        </div>
+                    </div>
+
+                    <div class="about-mission">
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide Nigerians with reliable, fast, and affordable vehicle verification
+                            services that protect against fraud and ensure legal compliance.
+                        </p>
+                    </div>
+
+                    <div class="trust-badges">
+                        <h4>Trusted By</h4>
+                        <div class="badges">
+                            <div class="badge">
+                                <i class="fas fa-building"></i>
+                                <span>Car Dealerships</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Insurance Companies</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-gavel"></i>
+                                <span>Legal Firms</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-users"></i>
+                                <span>Individual Buyers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Verification Services</h2>
+            <p class="services-intro">Choose the specific verification service that meets your needs. Each service is
+                professionally conducted with detailed reporting.</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-barcode"></i>
+                    <h3>VIN Verification</h3>
+                    <p>Comprehensive Vehicle Identification Number verification against international databases and
+                        manufacturer records.</p>
+                    <div class="service-price">₦3,000</div>
+                    <ul class="service-features">
+                        <li>Vehicle specifications</li>
+                        <li>Theft records check</li>
+                        <li>Manufacturer verification</li>
+                    </ul>
+                </div>
+
+                <div class="service-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <i class="fas fa-id-card"></i>
+                    <h3>Plate Number Verification</h3>
+                    <p>Verify license plate registration with FRSC database and check ownership details and vehicle
+                        status.</p>
+                    <div class="service-price">₦2,500</div>
+                    <ul class="service-features">
+                        <li>FRSC database check</li>
+                        <li>Ownership verification</li>
+                        <li>Registration status</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Police Report Request</h3>
+                    <p>Official police verification for theft records, accident history, and general vehicle clearance.
+                    </p>
+                    <div class="service-price">₦4,000</div>
+                    <ul class="service-features">
+                        <li>Theft verification</li>
+                        <li>Accident history</li>
+                        <li>Police clearance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="services-cta">
+                <button class="cta-button" onclick="startVerification()">
+                    <i class="fas fa-arrow-right"></i>
+                    Choose Your Service
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Service</h3>
+                    <p>Select the specific verification service you need</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Fill Form & Pay</h3>
+                    <p>Complete the service form and make secure payment</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Report</h3>
+                    <p>Receive your verification report via email/WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+234 XXX XXX XXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@vericarnigeria.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Address</h3>
+                            <p>Lagos, Nigeria</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VeriCar Nigeria</h3>
+                    <p>Your trusted partner for vehicle verification in Nigeria</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p>VIN Verification</p>
+                    <p>Plate Number Check</p>
+                    <p>Police Reports</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> +234 XXX XXX XXXX</p>
+                    <p><i class="fas fa-envelope"></i> info@vericarnigeria.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VeriCar Nigeria. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

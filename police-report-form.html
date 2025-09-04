@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Report Request Form - VeriCar Nigeria</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-car"></i>
+                <span>VeriCar Nigeria</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services-selection.html" class="nav-link">Back to Services</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-header">
+                <div class="service-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Police Report Request Service</span>
+                </div>
+                <h1>Police Report Request Form</h1>
+                <p>Request official police verification for theft records, accident history, and vehicle clearance</p>
+                <div class="price-display">
+                    <span class="price">₦4,000</span>
+                    <span class="price-label">Service Fee</span>
+                </div>
+            </div>
+
+            <form id="policeReportForm" class="verification-form">
+                <!-- Personal Information -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" name="whatsapp">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="address">Residential Address *</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="idType">Identification Type *</label>
+                            <select id="idType" name="idType" required>
+                                <option value="">Select ID Type</option>
+                                <option value="nin">National ID (NIN)</option>
+                                <option value="drivers_license">Driver's License</option>
+                                <option value="international_passport">International Passport</option>
+                                <option value="voters_card">Voter's Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="idNumber">ID Number *</label>
+                            <input type="text" id="idNumber" name="idNumber" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Information -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-car"></i> Vehicle Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="plateNumber">License Plate Number *</label>
+                            <input type="text" id="plateNumber" name="plateNumber" placeholder="e.g., ABC-123-XY"
+                                required style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label for="vin">Vehicle Identification Number (VIN)</label>
+                            <input type="text" id="vin" name="vin" placeholder="17-character VIN (if available)"
+                                maxlength="17">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleMake">Vehicle Make *</label>
+                            <select id="vehicleMake" name="vehicleMake" required>
+                                <option value="">Select Make</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="honda">Honda</option>
+                                <option value="nissan">Nissan</option>
+                                <option value="mercedes">Mercedes-Benz</option>
+                                <option value="bmw">BMW</option>
+                                <option value="audi">Audi</option>
+                                <option value="lexus">Lexus</option>
+                                <option value="ford">Ford</option>
+                                <option value="hyundai">Hyundai</option>
+                                <option value="kia">Kia</option>
+                                <option value="volkswagen">Volkswagen</option>
+                                <option value="peugeot">Peugeot</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleModel">Vehicle Model *</label>
+                            <input type="text" id="vehicleModel" name="vehicleModel"
+                                placeholder="e.g., Camry, Accord, C-Class" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleYear">Year of Manufacture *</label>
+                            <input type="number" id="vehicleYear" name="vehicleYear" min="1990" max="2024"
+                                placeholder="e.g., 2018" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleColor">Vehicle Color *</label>
+                            <select id="vehicleColor" name="vehicleColor" required>
+                                <option value="">Select Color</option>
+                                <option value="black">Black</option>
+                                <option value="white">White</option>
+                                <option value="silver">Silver</option>
+                                <option value="gray">Gray</option>
+                                <option value="red">Red</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="brown">Brown</option>
+                                <option value="gold">Gold</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="engineNumber">Engine Number (if available)</label>
+                            <input type="text" id="engineNumber" name="engineNumber"
+                                placeholder="Engine number from vehicle documents">
+                        </div>
+                        <div class="form-group">
+                            <label for="chassisNumber">Chassis Number (if available)</label>
+                            <input type="text" id="chassisNumber" name="chassisNumber"
+                                placeholder="Chassis number from vehicle documents">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Police Report Requirements -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-clipboard-list"></i> Police Report Requirements</h2>
+                    <div class="form-group full-width">
+                        <label for="reportType">Type of Police Report Needed *</label>
+                        <select id="reportType" name="reportType" required>
+                            <option value="">Select Report Type</option>
+                            <option value="theft_verification">Theft Verification Report</option>
+                            <option value="accident_history">Accident History Report</option>
+                            <option value="general_clearance">General Police Clearance</option>
+                            <option value="ownership_dispute">Ownership Dispute Documentation</option>
+                            <option value="court_evidence">Court Case Evidence</option>
+                            <option value="insurance_support">Insurance Claim Support</option>
+                            <option value="comprehensive">Comprehensive Police Report</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="reportReason">Detailed Reason for Police Report *</label>
+                        <textarea id="reportReason" name="reportReason" rows="4"
+                            placeholder="Please provide detailed information about why you need this police report..."
+                            required></textarea>
+                        <small>Be specific about your requirements to help us process your request accurately</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgencyLevel">Urgency Level *</label>
+                        <select id="urgencyLevel" name="urgencyLevel" required>
+                            <option value="">Select Urgency</option>
+                            <option value="standard">Standard (3-5 working days) - No extra cost</option>
+                            <option value="urgent">Urgent (1-2 working days) - Additional ₦2,000</option>
+                            <option value="emergency">Emergency (Same day) - Additional ₦5,000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredStation">Preferred Police Station (Optional)</label>
+                        <input type="text" id="preferredStation" name="preferredStation"
+                            placeholder="e.g., Victoria Island Police Station, Lagos">
+                        <small>If you have a preference for which police station should handle your request</small>
+                    </div>
+                </div>
+
+                <!-- Supporting Information -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-info-circle"></i> Supporting Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="previousReport">Previous Police Report Number (if any)</label>
+                            <input type="text" id="previousReport" name="previousReport"
+                                placeholder="e.g., CR/123/2024">
+                        </div>
+                        <div class="form-group">
+                            <label for="incidentDate">Date of Incident (if applicable)</label>
+                            <input type="date" id="incidentDate" name="incidentDate">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="additionalInfo">Additional Information</label>
+                            <textarea id="additionalInfo" name="additionalInfo" rows="3"
+                                placeholder="Any additional information that might be relevant to your request..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Services Included -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-check-double"></i> Services Included</h2>
+                    <div class="verification-options">
+                        <div class="option-item">
+                            <input type="checkbox" id="theftCheck" name="verification" value="theft" checked disabled>
+                            <label for="theftCheck">
+                                <i class="fas fa-search"></i>
+                                Theft Records Check
+                                <span class="included">Included</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="accidentCheck" name="verification" value="accident" checked
+                                disabled>
+                            <label for="accidentCheck">
+                                <i class="fas fa-car-crash"></i>
+                                Accident History Verification
+                                <span class="included">Included</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="clearanceCheck" name="verification" value="clearance" checked
+                                disabled>
+                            <label for="clearanceCheck">
+                                <i class="fas fa-certificate"></i>
+                                Police Clearance Certificate
+                                <span class="included">Included</span>
+                            </label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="courtCheck" name="verification" value="court" checked disabled>
+                            <label for="courtCheck">
+                                <i class="fas fa-gavel"></i>
+                                Court Case Records
+                                <span class="included">Included</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Options -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-paper-plane"></i> Report Delivery</h2>
+                    <div class="delivery-options">
+                        <div class="delivery-option">
+                            <input type="radio" id="emailDelivery" name="reportDelivery" value="email" checked>
+                            <label for="emailDelivery">
+                                <i class="fas fa-envelope"></i>
+                                Email Only
+                            </label>
+                        </div>
+                        <div class="delivery-option">
+                            <input type="radio" id="whatsappDelivery" name="reportDelivery" value="whatsapp">
+                            <label for="whatsappDelivery">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp Only
+                            </label>
+                        </div>
+                        <div class="delivery-option">
+                            <input type="radio" id="bothDelivery" name="reportDelivery" value="both">
+                            <label for="bothDelivery">
+                                <i class="fas fa-share-alt"></i>
+                                Both Email & WhatsApp
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="payment-section">
+                    <h2><i class="fas fa-credit-card"></i> Payment Information</h2>
+                    <div class="payment-summary">
+                        <div class="summary-item">
+                            <span>Police Report Request Service</span>
+                            <span id="basePrice">₦4,000</span>
+                        </div>
+                        <div class="summary-item" id="urgencyFee" style="display: none;">
+                            <span>Urgency Fee</span>
+                            <span id="urgencyAmount">₦0</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Amount</span>
+                            <span id="totalAmount">₦4,000</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h3>Choose Payment Method</h3>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="flutterwave" name="paymentMethod" value="flutterwave" checked>
+                                <label for="flutterwave">
+                                    <i class="fas fa-credit-card"></i>
+                                    <div>
+                                        <strong>Flutterwave</strong>
+                                        <small>Card, Bank Transfer, USSD</small>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="paystack" name="paymentMethod" value="paystack">
+                                <label for="paystack">
+                                    <i class="fas fa-money-check-alt"></i>
+                                    <div>
+                                        <strong>Paystack</strong>
+                                        <small>Card, Bank Transfer</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="#" target="_blank">Terms and Conditions</a> and <a href="#"
+                                    target="_blank">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="accuracy" name="accuracy" required>
+                            <label for="accuracy">
+                                I confirm that all information provided is accurate and I understand that false
+                                information may delay processing
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-lock"></i>
+                        <span id="submitButtonText">Pay ₦4,000 & Submit Request</span>
+                    </button>
+
+                    <div class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your payment and personal information are secured with 256-bit SSL encryption</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VeriCar Nigeria</h3>
+                    <p>Your trusted partner for vehicle verification in Nigeria</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p><i class="fas fa-phone"></i> +234 XXX XXX XXXX</p>
+                    <p><i class="fas fa-envelope"></i> support@vericarnigeria.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Calculate total price based on urgency level
+        document.addEventListener('DOMContentLoaded', function () {
+            const urgencySelect = document.getElementById('urgencyLevel');
+            const urgencyFeeRow = document.getElementById('urgencyFee');
+            const urgencyAmount = document.getElementById('urgencyAmount');
+            const totalAmount = document.getElementById('totalAmount');
+            const submitButtonText = document.getElementById('submitButtonText');
+
+            const basePrice = 4000;
+
+            if (urgencySelect) {
+                urgencySelect.addEventListener('change', function () {
+                    let urgencyFee = 0;
+
+                    switch (this.value) {
+                        case 'urgent':
+                            urgencyFee = 2000;
+                            break;
+                        case 'emergency':
+                            urgencyFee = 5000;
+                            break;
+                        default:
+                            urgencyFee = 0;
+                    }
+
+                    if (urgencyFee > 0) {
+                        urgencyFeeRow.style.display = 'flex';
+                        urgencyAmount.textContent = `₦${urgencyFee.toLocaleString()}`;
+                    } else {
+                        urgencyFeeRow.style.display = 'none';
+                    }
+
+                    const total = basePrice + urgencyFee;
+                    totalAmount.textContent = `₦${total.toLocaleString()}`;
+                    submitButtonText.textContent = `Pay ₦${total.toLocaleString()} & Submit Request`;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

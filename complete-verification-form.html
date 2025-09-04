@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Verification Package Form - VeriCar Nigeria</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-car"></i>
+                <span>VeriCar Nigeria</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services-selection.html" class="nav-link">Back to Services</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-header">
+                <div class="service-badge" style="background: linear-gradient(135deg, #2c5530, #28a745);">
+                    <i class="fas fa-star"></i>
+                    <span>Complete Verification Package</span>
+                </div>
+                <h1>Complete Verification Package Form</h1>
+                <p>Get comprehensive verification with VIN check, plate verification, and police report in one package
+                </p>
+                <div class="price-display">
+                    <span class="price">₦7,000</span>
+                    <span class="price-label">Package Price</span>
+                    <div style="font-size: 1rem; text-decoration: line-through; opacity: 0.7; margin-top: 5px;">₦9,500
+                        if purchased separately</div>
+                </div>
+            </div>
+
+            <form id="completeVerificationForm" class="verification-form">
+                <!-- Personal Information -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" name="whatsapp">
+                        </div>
+                        <div class="form-group">
+                            <label for="idType">Identification Type *</label>
+                            <select id="idType" name="idType" required>
+                                <option value="">Select ID Type</option>
+                                <option value="nin">National ID (NIN)</option>
+                                <option value="drivers_license">Driver's License</option>
+                                <option value="international_passport">International Passport</option>
+                                <option value="voters_card">Voter's Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="idNumber">ID Number *</label>
+                            <input type="text" id="idNumber" name="idNumber" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="address">Residential Address *</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Vehicle Information -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-car"></i> Complete Vehicle Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="vin">Vehicle Identification Number (VIN) *</label>
+                            <input type="text" id="vin" name="vin"
+                                placeholder="17-character VIN (e.g., 1HGBH41JXMN109186)" maxlength="17" required>
+                            <small>Enter the 17-character VIN found on your vehicle dashboard or documents</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="plateNumber">License Plate Number *</label>
+                            <input type="text" id="plateNumber" name="plateNumber" placeholder="e.g., ABC-123-XY"
+                                required style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleOrigin">Vehicle Origin *</label>
+                            <select id="vehicleOrigin" name="vehicleOrigin" required onchange="toggleImportFields()">
+                                <option value="">Select Origin</option>
+                                <option value="local">Locally Assembled/Nigerian Used</option>
+                                <option value="imported">Foreign Used (Imported)</option>
+                                <option value="brand_new">Brand New (Imported)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleMake">Vehicle Make *</label>
+                            <select id="vehicleMake" name="vehicleMake" required>
+                                <option value="">Select Make</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="honda">Honda</option>
+                                <option value="nissan">Nissan</option>
+                                <option value="mercedes">Mercedes-Benz</option>
+                                <option value="bmw">BMW</option>
+                                <option value="audi">Audi</option>
+                                <option value="lexus">Lexus</option>
+                                <option value="ford">Ford</option>
+                                <option value="hyundai">Hyundai</option>
+                                <option value="kia">Kia</option>
+                                <option value="volkswagen">Volkswagen</option>
+                                <option value="peugeot">Peugeot</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleModel">Vehicle Model *</label>
+                            <input type="text" id="vehicleModel" name="vehicleModel"
+                                placeholder="e.g., Camry, Accord, C-Class" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleYear">Year of Manufacture *</label>
+                            <input type="number" id="vehicleYear" name="vehicleYear" min="1990" max="2024"
+                                placeholder="e.g., 2018" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleColor">Vehicle Color *</label>
+                            <select id="vehicleColor" name="vehicleColor" required>
+                                <option value="">Select Color</option>
+                                <option value="black">Black</option>
+                                <option value="white">White</option>
+                                <option value="silver">Silver</option>
+                                <option value="gray">Gray</option>
+                                <option value="red">Red</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="brown">Brown</option>
+                                <option value="gold">Gold</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="engineNumber">Engine Number</label>
+                            <input type="text" id="engineNumber" name="engineNumber"
+                                placeholder="Engine number from vehicle documents">
+                        </div>
+                        <div class="form-group">
+                            <label for="chassisNumber">Chassis Number</label>
+                            <input type="text" id="chassisNumber" name="chassisNumber"
+                                placeholder="Chassis number from vehicle documents">
+                        </div>
+                        <div class="form-group">
+                            <label for="engineCapacity">Engine Capacity</label>
+                            <input type="text" id="engineCapacity" name="engineCapacity"
+                                placeholder="e.g., 2.4L, 1600cc">
+                        </div>
+                    </div>
+
+                    <!-- Import-specific fields (hidden by default) -->
+                    <div id="importFields" class="import-fields" style="display: none;">
+                        <h3><i class="fas fa-ship"></i> Import Documentation (For Imported Vehicles)</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="customsDocNumber">Customs Document Number</label>
+                                <input type="text" id="customsDocNumber" name="customsDocNumber"
+                                    placeholder="e.g., C123456789">
+                                <small>Found on your customs clearance certificate</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="importPermitNumber">Import Permit Number</label>
+                                <input type="text" id="importPermitNumber" name="importPermitNumber"
+                                    placeholder="e.g., IP/2024/001234">
+                            </div>
+                            <div class="form-group">
+                                <label for="billOfLading">Bill of Lading Number</label>
+                                <input type="text" id="billOfLading" name="billOfLading"
+                                    placeholder="Shipping document reference">
+                            </div>
+                            <div class="form-group">
+                                <label for="portOfEntry">Port of Entry</label>
+                                <select id="portOfEntry" name="portOfEntry">
+                                    <option value="">Select Port</option>
+                                    <option value="apapa">Apapa Port, Lagos</option>
+                                    <option value="tincan">Tin Can Island Port, Lagos</option>
+                                    <option value="onne">Onne Port, Rivers</option>
+                                    <option value="calabar">Calabar Port, Cross River</option>
+                                    <option value="warri">Warri Port, Delta</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="importDate">Approximate Import Date</label>
+                                <input type="month" id="importDate" name="importDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="dutyPaid">Customs Duty Status</label>
+                                <select id="dutyPaid" name="dutyPaid">
+                                    <option value="">Select Status</option>
+                                    <option value="fully_paid">Fully Paid</option>
+                                    <option value="partially_paid">Partially Paid</option>
+                                    <option value="pending">Pending Payment</option>
+                                    <option value="unknown">Unknown</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ownership Information -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-user-check"></i> Ownership Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ownershipStatus">Ownership Status *</label>
+                            <select id="ownershipStatus" name="ownershipStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="owner">I am the registered owner</option>
+                                <option value="buyer">I am buying this vehicle</option>
+                                <option value="agent">I am acting on behalf of owner</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="registeredOwner">Registered Owner's Name</label>
+                            <input type="text" id="registeredOwner" name="registeredOwner"
+                                placeholder="Name as registered with FRSC">
+                            <small>Leave blank if you don't know the registered name</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="registrationState">State of Registration</label>
+                            <select id="registrationState" name="registrationState">
+                                <option value="">Select State</option>
+                                <option value="abia">Abia</option>
+                                <option value="adamawa">Adamawa</option>
+                                <option value="akwa-ibom">Akwa Ibom</option>
+                                <option value="anambra">Anambra</option>
+                                <option value="bauchi">Bauchi</option>
+                                <option value="bayelsa">Bayelsa</option>
+                                <option value="benue">Benue</option>
+                                <option value="borno">Borno</option>
+                                <option value="cross-river">Cross River</option>
+                                <option value="delta">Delta</option>
+                                <option value="ebonyi">Ebonyi</option>
+                                <option value="edo">Edo</option>
+                                <option value="ekiti">Ekiti</option>
+                                <option value="enugu">Enugu</option>
+                                <option value="fct">FCT Abuja</option>
+                                <option value="gombe">Gombe</option>
+                                <option value="imo">Imo</option>
+                                <option value="jigawa">Jigawa</option>
+                                <option value="kaduna">Kaduna</option>
+                                <option value="kano">Kano</option>
+                                <option value="katsina">Katsina</option>
+                                <option value="kebbi">Kebbi</option>
+                                <option value="kogi">Kogi</option>
+                                <option value="kwara">Kwara</option>
+                                <option value="lagos">Lagos</option>
+                                <option value="nasarawa">Nasarawa</option>
+                                <option value="niger">Niger</option>
+                                <option value="ogun">Ogun</option>
+                                <option value="ondo">Ondo</option>
+                                <option value="osun">Osun</option>
+                                <option value="oyo">Oyo</option>
+                                <option value="plateau">Plateau</option>
+                                <option value="rivers">Rivers</option>
+                                <option value="sokoto">Sokoto</option>
+                                <option value="taraba">Taraba</option>
+                                <option value="yobe">Yobe</option>
+                                <option value="zamfara">Zamfara</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="purchaseDate">Date of Purchase/Acquisition</label>
+                            <input type="date" id="purchaseDate" name="purchaseDate">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package Services Breakdown -->
+                <div class="form-section-card"
+                    style="background: linear-gradient(135deg, #f8fff9, #f0f8f0); border: 2px solid #28a745;">
+                    <h2><i class="fas fa-star"></i> Complete Package Services</h2>
+                    <div class="package-services">
+                        <div class="service-item">
+                            <div class="service-header">
+                                <i class="fas fa-barcode"></i>
+                                <h3>VIN Verification Service</h3>
+                                <span class="value">₦3,000 Value</span>
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Vehicle specifications verification</li>
+                                <li><i class="fas fa-check"></i> Manufacturer database check</li>
+                                <li><i class="fas fa-check"></i> Theft records verification</li>
+                                <li><i class="fas fa-check"></i> Recall information check</li>
+                                <li><i class="fas fa-check"></i> Market value assessment</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-header">
+                                <i class="fas fa-id-card"></i>
+                                <h3>Plate Number Verification</h3>
+                                <span class="value">₦2,500 Value</span>
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> FRSC database verification</li>
+                                <li><i class="fas fa-check"></i> Ownership details check</li>
+                                <li><i class="fas fa-check"></i> Registration status verification</li>
+                                <li><i class="fas fa-check"></i> Vehicle category verification</li>
+                                <li><i class="fas fa-check"></i> Expiry date information</li>
+                            </ul>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h3>Police Report Request</h3>
+                                <span class="value">₦4,000 Value</span>
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Theft records check</li>
+                                <li><i class="fas fa-check"></i> Accident history verification</li>
+                                <li><i class="fas fa-check"></i> Police clearance certificate</li>
+                                <li><i class="fas fa-check"></i> Court case records check</li>
+                                <li><i class="fas fa-check"></i> Official police documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="package-bonus">
+                        <h3><i class="fas fa-gift"></i> Bonus Features (Exclusive to Complete Package)</h3>
+                        <div class="bonus-grid">
+                            <div class="bonus-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Priority Processing</span>
+                            </div>
+                            <div class="bonus-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Comprehensive Final Report</span>
+                            </div>
+                            <div class="bonus-item">
+                                <i class="fas fa-headset"></i>
+                                <span>Dedicated Support</span>
+                            </div>
+                            <div class="bonus-item">
+                                <i class="fas fa-redo"></i>
+                                <span>Free Follow-up Queries</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Police Report Specific Requirements -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-clipboard-list"></i> Police Report Requirements</h2>
+                    <div class="form-group full-width">
+                        <label for="reportType">Type of Police Report Needed *</label>
+                        <select id="reportType" name="reportType" required>
+                            <option value="">Select Report Type</option>
+                            <option value="theft_verification">Theft Verification Report</option>
+                            <option value="accident_history">Accident History Report</option>
+                            <option value="general_clearance">General Police Clearance</option>
+                            <option value="ownership_dispute">Ownership Dispute Documentation</option>
+                            <option value="court_evidence">Court Case Evidence</option>
+                            <option value="insurance_support">Insurance Claim Support</option>
+                            <option value="comprehensive">Comprehensive Police Report</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="reportReason">Detailed Reason for Police Report *</label>
+                        <textarea id="reportReason" name="reportReason" rows="4"
+                            placeholder="Please provide detailed information about why you need this police report..."
+                            required></textarea>
+                        <small>Be specific about your requirements to help us process your request accurately</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredStation">Preferred Police Station (Optional)</label>
+                        <input type="text" id="preferredStation" name="preferredStation"
+                            placeholder="e.g., Victoria Island Police Station, Lagos">
+                        <small>If you have a preference for which police station should handle your request</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previousReport">Previous Police Report Number (if any)</label>
+                        <input type="text" id="previousReport" name="previousReport" placeholder="e.g., CR/123/2024">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incidentDate">Date of Incident (if applicable)</label>
+                        <input type="date" id="incidentDate" name="incidentDate">
+                    </div>
+                </div>
+
+                <!-- Verification Purpose -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-question-circle"></i> Verification Purpose</h2>
+                    <div class="form-group full-width">
+                        <label for="verificationReason">Primary Reason for Complete Verification *</label>
+                        <select id="verificationReason" name="verificationReason" required>
+                            <option value="">Select Primary Reason</option>
+                            <option value="vehicle_purchase">Vehicle Purchase (Due Diligence)</option>
+                            <option value="vehicle_sale">Vehicle Sale (Documentation)</option>
+                            <option value="insurance_comprehensive">Comprehensive Insurance Application</option>
+                            <option value="loan_application">Vehicle Loan/Finance Application</option>
+                            <option value="legal_proceedings">Legal Proceedings/Court Case</option>
+                            <option value="business_fleet">Business/Fleet Management</option>
+                            <option value="export_import">Vehicle Export/Import</option>
+                            <option value="peace_of_mind">Complete Peace of Mind</option>
+                            <option value="other">Other (specify below)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width" id="otherReasonField" style="display: none;">
+                        <label for="otherReason">Please specify other reason</label>
+                        <textarea id="otherReason" name="otherReason" rows="3"
+                            placeholder="Describe your specific requirement..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="additionalInfo">Additional Information</label>
+                        <textarea id="additionalInfo" name="additionalInfo" rows="3"
+                            placeholder="Any additional information that might be relevant to your complete verification request..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Priority Processing -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-clock"></i> Processing Priority</h2>
+                    <div class="form-group">
+                        <label for="urgencyLevel">Processing Speed *</label>
+                        <select id="urgencyLevel" name="urgencyLevel" required>
+                            <option value="">Select Processing Speed</option>
+                            <option value="standard">Standard (3-5 working days) - No extra cost</option>
+                            <option value="priority">Priority (1-2 working days) - Additional ₦3,000</option>
+                            <option value="express">Express (Same day) - Additional ₦7,000</option>
+                        </select>
+                        <small>Complete package includes priority handling by default</small>
+                    </div>
+                </div>
+
+                <!-- Delivery Options -->
+                <div class="form-section-card">
+                    <h2><i class="fas fa-paper-plane"></i> Report Delivery</h2>
+                    <div class="delivery-options">
+                        <div class="delivery-option">
+                            <input type="radio" id="emailDelivery" name="reportDelivery" value="email" checked>
+                            <label for="emailDelivery">
+                                <i class="fas fa-envelope"></i>
+                                Email Only
+                            </label>
+                        </div>
+                        <div class="delivery-option">
+                            <input type="radio" id="whatsappDelivery" name="reportDelivery" value="whatsapp">
+                            <label for="whatsappDelivery">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp Only
+                            </label>
+                        </div>
+                        <div class="delivery-option">
+                            <input type="radio" id="bothDelivery" name="reportDelivery" value="both">
+                            <label for="bothDelivery">
+                                <i class="fas fa-share-alt"></i>
+                                Both Email & WhatsApp
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="payment-section">
+                    <h2><i class="fas fa-credit-card"></i> Payment Information</h2>
+                    <div class="payment-summary">
+                        <div class="summary-item">
+                            <span>VIN Verification Service</span>
+                            <span>₦3,000</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Plate Number Verification</span>
+                            <span>₦2,500</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Police Report Request</span>
+                            <span>₦4,000</span>
+                        </div>
+                        <div class="summary-item" style="border-top: 1px solid #ddd; padding-top: 10px;">
+                            <span>Subtotal (Individual Services)</span>
+                            <span>₦9,500</span>
+                        </div>
+                        <div class="summary-item" style="color: #28a745; font-weight: 600;">
+                            <span>Complete Package Discount</span>
+                            <span>-₦2,500</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Complete Package Price</span>
+                            <span>₦7,000</span>
+                        </div>
+                        <div class="summary-item" id="priorityFee" style="display: none;">
+                            <span>Priority Processing Fee</span>
+                            <span id="priorityAmount">₦0</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Amount</span>
+                            <span id="totalAmount">₦7,000</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h3>Choose Payment Method</h3>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="flutterwave" name="paymentMethod" value="flutterwave" checked>
+                                <label for="flutterwave">
+                                    <i class="fas fa-credit-card"></i>
+                                    <div>
+                                        <strong>Flutterwave</strong>
+                                        <small>Card, Bank Transfer, USSD</small>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="paystack" name="paymentMethod" value="paystack">
+                                <label for="paystack">
+                                    <i class="fas fa-money-check-alt"></i>
+                                    <div>
+                                        <strong>Paystack</strong>
+                                        <small>Card, Bank Transfer</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="#" target="_blank">Terms and Conditions</a> and <a href="#"
+                                    target="_blank">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="accuracy" name="accuracy" required>
+                            <label for="accuracy">
+                                I confirm that all information provided is accurate and complete
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="understanding" name="understanding" required>
+                            <label for="understanding">
+                                I understand that this complete package includes all three verification services and may
+                                take 3-5 working days to complete
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-crown"></i>
+                        <span id="submitButtonText">Pay ₦7,000 & Submit Complete Package</span>
+                    </button>
+
+                    <div class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your payment and personal information are secured with 256-bit SSL encryption</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VeriCar Nigeria</h3>
+                    <p>Your trusted partner for vehicle verification in Nigeria</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p><i class="fas fa-phone"></i> +234 XXX XXX XXXX</p>
+                    <p><i class="fas fa-envelope"></i> support@vericarnigeria.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Toggle import fields based on vehicle origin
+        function toggleImportFields() {
+            const vehicleOrigin = document.getElementById('vehicleOrigin').value;
+            const importFields = document.getElementById('importFields');
+            const importInputs = importFields.querySelectorAll('input, select');
+
+            if (vehicleOrigin === 'imported' || vehicleOrigin === 'brand_new') {
+                importFields.style.display = 'block';
+                // Make some import fields required for imported vehicles
+                document.getElementById('customsDocNumber').required = true;
+            } else {
+                importFields.style.display = 'none';
+                // Remove required attribute and clear values
+                importInputs.forEach(input => {
+                    input.required = false;
+                    input.value = '';
+                });
+            }
+        }
+
+        // Show/hide other reason field
+        document.addEventListener('DOMContentLoaded', function () {
+            const reasonSelect = document.getElementById('verificationReason');
+            const otherReasonField = document.getElementById('otherReasonField');
+
+            if (reasonSelect) {
+                reasonSelect.addEventListener('change', function () {
+                    if (this.value === 'other') {
+                        otherReasonField.style.display = 'block';
+                        document.getElementById('otherReason').required = true;
+                    } else {
+                        otherReasonField.style.display = 'none';
+                        document.getElementById('otherReason').required = false;
+                        document.getElementById('otherReason').value = '';
+                    }
+                });
+            }
+
+            // Calculate total price based on urgency level
+            const urgencySelect = document.getElementById('urgencyLevel');
+            const priorityFeeRow = document.getElementById('priorityFee');
+            const priorityAmount = document.getElementById('priorityAmount');
+            const totalAmount = document.getElementById('totalAmount');
+            const submitButtonText = document.getElementById('submitButtonText');
+
+            const basePrice = 7000;
+
+            if (urgencySelect) {
+                urgencySelect.addEventListener('change', function () {
+                    let priorityFee = 0;
+
+                    switch (this.value) {
+                        case 'priority':
+                            priorityFee = 3000;
+                            break;
+                        case 'express':
+                            priorityFee = 7000;
+                            break;
+                        default:
+                            priorityFee = 0;
+                    }
+
+                    if (priorityFee > 0) {
+                        priorityFeeRow.style.display = 'flex';
+                        priorityAmount.textContent = `₦${priorityFee.toLocaleString()}`;
+                    } else {
+                        priorityFeeRow.style.display = 'none';
+                    }
+
+                    const total = basePrice + priorityFee;
+                    totalAmount.textContent = `₦${total.toLocaleString()}`;
+                    submitButtonText.textContent = `Pay ₦${total.toLocaleString()} & Submit Complete Package`;
+                });
+            }
+        });
+    </script>
+
+    <style>
+        .package-services {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .service-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: #28a745;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .service-header i {
+            font-size: 1.5rem;
+            color: #28a745;
+        }
+
+        .service-header h3 {
+            flex: 1;
+            margin: 0;
+            color: #2c5530;
+            font-size: 1.2rem;
+        }
+
+        .value {
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .service-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-item li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+        }
+
+        .service-item li i {
+            color: #28a745;
+            font-size: 0.9rem;
+            width: 16px;
+        }
+
+        .package-bonus {
+            background: linear-gradient(135deg, #2c5530, #28a745);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .package-bonus h3 {
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .bonus-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .bonus-item i {
+            color: #90ee90;
+            font-size: 1rem;
+        }
+
+        .import-fields {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .import-fields h3 {
+            color: #2c5530;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .import-fields h3 i {
+            color: #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .service-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .service-header h3 {
+                order: -1;
+            }
+
+            .bonus-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>
